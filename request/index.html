@@ -69,6 +69,7 @@ select option{color:#000}textarea{min-height:80px;resize:vertical}
 #done a{display:inline-block;margin-top:18px;color:var(--green);font-weight:700;text-decoration:none}
 footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.9}
 footer a{color:var(--cyan);text-decoration:none}
+.emb header,.emb footer,.emb h1,.emb h1+p.sub{display:none!important}.emb body,.emb html{background:transparent!important;min-height:0!important;height:auto!important}
 </style>
 </head>
 <body>
@@ -291,6 +292,12 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
  L.push(`وقت المعاينة: ${v('time')}`);if(v('notes'))L.push(`ملاحظات: ${v('notes')}`);L.push(by==='موظف أوزون'?`عبّأ المعاينة: موظف أوزون — ${v('staff')}`:`عبّأ المعاينة: العميل — ${v('staff')}`);
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');
  document.getElementById('formBox').style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);});
+</script>
+<script>
+if(new URLSearchParams(location.search).has('embed')){document.documentElement.classList.add('emb');
+const post=()=>parent.postMessage({ozH:Math.ceil(document.body.getBoundingClientRect().height)+20},'*');
+new ResizeObserver(post).observe(document.body);addEventListener('load',post);
+document.getElementById('f').addEventListener('submit',()=>setTimeout(()=>parent.postMessage({ozTop:1},'*'),50));}
 </script>
 </body>
 </html>
