@@ -51,6 +51,11 @@ select option{color:#000}textarea{min-height:80px;resize:vertical}
 .branch .n{font-size:13px;color:var(--cyan);font-weight:700;margin-bottom:6px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .loc{margin-top:8px;font-size:13px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cyan);cursor:pointer;font-family:inherit}
+.crow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;align-items:end;border:1px dashed var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.crow label{margin:0 0 3px;font-size:12px}
+.crow input{padding:9px 8px}
+.crow .sn{font-weight:700;color:var(--cyan);font-size:14px;align-self:center}
+@media(max-width:520px){.crow{grid-template-columns:1fr 1fr}.crow .sn,.crow .snIn,.crow .hw{grid-column:1/-1}}
 .add{margin-top:10px;width:100%;padding:11px;border-radius:12px;border:1px dashed var(--green);background:transparent;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
 .cond{display:none}.cond.on{display:block}
 .hint{font-size:12px;color:var(--mut);margin-top:4px}
@@ -125,6 +130,14 @@ footer a{color:var(--cyan);text-decoration:none}
     </div>
     <label style="margin-top:12px">أخرى <span class="en">Other</span></label>
     <input name="cookOther">
+  </div>
+
+  <div class="sec">
+    <h2>🕒 ساعات إغلاق كل قسم <span class="en">Closing hours per section</span> *</h2>
+    <p class="hint">كم ساعة يكون كل قسم مقفول (بدون طبخ)؟ هذا هو وقت التنظيف المتاح، ويحدد عدد العمال والسعر. الأقسام تطلع تلقائيًا من نوعية الطبخ، وتقدر تضيف قسم.<br><span class="en">How many hours is each section closed (no cooking)? This is the time available for cleaning and sets the crew size and price.</span></p>
+    <div id="closeBox"></div>
+    <button type="button" class="add" id="addSec">+ إضافة قسم · Add section</button>
+    <div class="err" id="eClose">اكتب ساعات الإغلاق لقسم واحد على الأقل — Please enter closing hours for at least one section</div>
   </div>
 
   <div class="sec">
@@ -230,6 +243,21 @@ box.addEventListener('click',e=>{if(!e.target.classList.contains('loc'))return;c
  if(!navigator.geolocation){btn.textContent='غير متاح · Not available';return}
  btn.textContent='…';
  navigator.geolocation.getCurrentPosition(p=>{b.querySelector('.map').value=`https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;btn.textContent='✓ تم · Added'},()=>{btn.textContent='تعذّر · Failed'},{enableHighAccuracy:true,timeout:10000})});
+
+const cbox=document.getElementById('closeBox');
+function crowHTML(name,custom){return `<div class="crow" data-n="${name}">${custom?`<div class="snIn"><label>اسم القسم <span class="en">Section</span></label><input class="cname" placeholder="مثال: الفرن"></div>`:`<div class="sn">${name}</div>`}
+<div class="hw"><label>ساعات الإغلاق <span class="en">Hours closed</span></label><input class="chrs" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="مثال: 6"></div>
+<div><label>من <span class="en">From</span></label><input class="cfrom" type="time"></div>
+<div><label>إلى <span class="en">To</span></label><input class="cto" type="time"></div></div>`}
+function renderClose(){const want=[...document.querySelectorAll('#cook input:checked')].map(x=>x.value);const oth=(document.querySelector('[name=cookOther]')?.value||'').trim();if(oth)want.push(oth);if(!want.length)want.push('المطبخ / المطعم كامل');
+ [...cbox.querySelectorAll('.crow:not([data-c])')].forEach(r=>{if(!want.includes(r.dataset.n))r.remove()});
+ const have=new Set([...cbox.querySelectorAll('.crow:not([data-c])')].map(r=>r.dataset.n));
+ want.forEach(n=>{if(!have.has(n)){const first=cbox.querySelector('.crow[data-c]');const t=document.createElement('div');t.innerHTML=crowHTML(n,false);first?cbox.insertBefore(t.firstElementChild,first):cbox.appendChild(t.firstElementChild)}});}
+document.getElementById('cook').addEventListener('change',renderClose);
+document.querySelector('[name=cookOther]').addEventListener('change',renderClose);
+document.getElementById('addSec').onclick=()=>{const t=document.createElement('div');t.innerHTML=crowHTML('',true);t.firstElementChild.dataset.c='1';cbox.appendChild(t.firstElementChild)};
+renderClose();
+function closeLines(){return [...cbox.querySelectorAll('.crow')].map(r=>{const n=r.dataset.c?(r.querySelector('.cname').value.trim()||'قسم إضافي'):r.dataset.n,h=r.querySelector('.chrs').value.trim(),a=r.querySelector('.cfrom').value,b=r.querySelector('.cto').value;if(!h&&!a&&!b)return null;return `  - ${n}: ${h?h+' ساعات':'—'}${a||b?` (من ${a||'?'} إلى ${b||'?'})`:''}`}).filter(Boolean)}
 function sync(){const k=new Set([...document.querySelectorAll('#svc input:checked')].map(x=>x.dataset.k).filter(Boolean));
  document.getElementById('hoodBox').classList.toggle('on',k.has('hood'));
  document.getElementById('cookSec').classList.toggle('on',k.has('hood'));
@@ -241,8 +269,10 @@ document.querySelectorAll('input[name=by]').forEach(r=>r.addEventListener('chang
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>(f.elements[n]?.value||'').trim();
  const freq=(f.querySelector('input[name=freq]:checked')||{}).value;
  const by=(f.querySelector('input[name=by]:checked')||{}).value||'العميل';
- const ok=v('name')&&v('brand')&&v('phone')&&freq&&v('staff');
+ const cl=closeLines();
+ const ok=v('name')&&v('brand')&&v('phone')&&freq&&v('staff')&&cl.length;
  document.getElementById('eFreq').style.display=freq?'none':'block';
+ document.getElementById('eClose').style.display=cl.length?'none':'block';
  document.getElementById('eMain').style.display=ok?'none':'block';
  if(!ok)return;
  const on=id=>document.getElementById(id).classList.contains('on');
@@ -252,6 +282,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
  const br=[...box.children].map((b,i)=>{const q=c=>b.querySelector(c).value.trim();return `  ${i+1}) ${[q('.city'),q('.dist')].filter(Boolean).join(' - ')||'—'}${q('.hoods')?` | هودات: ${q('.hoods')}`:''}${q('.map')?`\n     ${q('.map')}`:''}`}).join('\n');
  const L=[`*طلب خدمة جديد — أوزون*`,`الاسم: ${v('name')}`,`المنشأة: ${v('brand')}`,`الجوال: ${v('phone')}`,`النشاط: ${v('sector')}`,`الخدمات: ${svc.join('، ')||'—'}`];
  if(on('cookSec'))L.push(`نوعية الطبخ: ${cook.join('، ')||'—'}`);
+ L.push(`ساعات الإغلاق لكل قسم:\n${cl.join('\n')}`);
  L.push(`عدد مرات الخدمة: ${freq}`,`عدد الفروع: ${box.children.length}`,`الفروع:\n${br}`);
  if(on('hoodBox')){if(v('hoodH'))L.push(`ارتفاع الهود: ${v('hoodH')} م`);if(v('duct'))L.push(`الدكت: ${v('duct')}`);}
  if(on('glassBox')){if(v('glassH'))L.push(`ارتفاع الزجاج: ${v('glassH')} م`);if(v('glassA'))L.push(`مساحة الزجاج: ${v('glassA')} م²`);L.push(`الزجاج: ${v('glassSide')}`);}
