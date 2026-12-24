@@ -55,7 +55,7 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
 <div class="sec"><h2>🏢 بيانات الزيارة</h2>
 <label>المطعم *</label><select id="client" required><option value="">اختر المطعم</option></select>
 <input id="clientOther" class="cond" placeholder="اكتب اسم المطعم" style="margin-top:8px">
-<div class="row"><div><label>الفرع *</label><select id="branch" required><option value="">اختر المطعم أولًا</option></select><input id="branchOther" class="cond" placeholder="اكتب اسم الفرع" style="margin-top:8px"></div><div><label>المدينة</label><input id="city" readonly placeholder="تطلع تلقائيًا"></div></div>
+<div class="row"><div><label>المنطقة *</label><select id="city" required><option value="">اختر المطعم أولًا</option></select></div><div><label>الفرع *</label><select id="branch" required><option value="">اختر المنطقة أولًا</option></select><input id="branchOther" class="cond" placeholder="اكتب اسم الفرع" style="margin-top:8px"></div></div>
 <div class="row"><div><label>التاريخ *</label><input type="date" id="date" required></div><div><label>اسم مشرف أوزون</label><input id="sup" placeholder="اسم المشرف"></div></div>
 </div>
 <div class="sec"><h2>⭐ قيّم كل جزء من الخدمة *</h2>
@@ -99,10 +99,12 @@ const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 const cs=$('client'),bs=$('branch');
 cs.innerHTML='<option value="">اختر المطعم</option>'+Object.keys(CL).map(k=>`<option>${k}</option>`).join('')+'';
-function fillB(){const c=cs.value;$('clientOther').classList.toggle('on',c==='__o');
- const L=CL[c]||[];bs.innerHTML=(L.length?'<option value="">اختر الفرع</option>':'<option value="">—</option>')+L.map((b,i)=>`<option value="${i}">${b[0]}${b[1]&&b[1]!=='الرياض'&&!b[0].includes(b[1])?' — '+b[1]:''}</option>`).join('')+'<option value="__o">فرع آخر</option>';$('city').value='';$('branchOther').classList.remove('on')}
+const RO=['الرياض','الخرج','الشرقية','القصيم','الغربية','الجنوب','الشمال'];function fillB(){const c=cs.value;$('clientOther').classList.toggle('on',c==='__o');
+ const L=CL[c]||[];const rs=RO.filter(r=>L.some(b=>b[1]===r));$('city').innerHTML=(L.length?'<option value="">اختر المنطقة</option>':'<option value="">—</option>')+rs.map(r=>`<option>${r}</option>`).join('');if(rs.length===1){$('city').value=rs[0]}fillBr()}
+function fillBr(){const L=CL[cs.value]||[];const r=$('city').value;bs.innerHTML=(r?'<option value="">اختر الفرع</option>':'<option value="">اختر المنطقة أولًا</option>')+(r?L.map((b,i)=>b[1]===r?`<option value="${i}">${b[0]}</option>`:'').join('')+'<option value="__o">فرع آخر</option>':'');$('branchOther').classList.remove('on')}
+$('city').onchange=fillBr;
 cs.onchange=fillB;
-bs.onchange=()=>{const L=CL[cs.value]||[];const b=L[+bs.value];$('city').value=b?b[1]:'';$('branchOther').classList.toggle('on',bs.value==='__o')};
+bs.onchange=()=>{$('branchOther').classList.toggle('on',bs.value==='__o')};
 if(q.get('c')&&CL[q.get('c')]){cs.value=q.get('c');fillB();cs.disabled=true}
 if(q.get('sup'))$('sup').value=q.get('sup');
 let xv=0;document.querySelectorAll('#xm button').forEach(b=>b.onclick=()=>{xv=+b.dataset.v;document.querySelectorAll('#xm button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=xv))});
