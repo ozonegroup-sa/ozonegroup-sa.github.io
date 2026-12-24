@@ -184,8 +184,13 @@ footer a{color:var(--cyan);text-decoration:none}
     <select name="time"><option>أي وقت — Anytime</option><option>الصباح — Morning</option><option>الظهر — Midday</option><option>بعد العصر — Afternoon</option><option>بعد إغلاق المطبخ — After closing</option></select>
     <label>ملاحظات <span class="en">Notes</span></label>
     <textarea name="notes"></textarea>
-    <label>اسم موظف أوزون (المعاين) <span class="en">OZONE staff name (surveyor)</span></label>
-    <input name="staff">
+    <label>من قام بتعبئة المعاينة؟ <span class="en">Who filled in this survey?</span> *</label>
+    <div class="freq">
+      <label><input type="radio" name="by" value="العميل" checked><div>العميل<b>Client</b></div></label>
+      <label><input type="radio" name="by" value="موظف أوزون"><div>موظف أوزون<b>OZONE staff</b></div></label>
+    </div>
+    <label id="byLbl">اسم العميل <span class="en">Client name</span> *</label>
+    <input name="staff" required>
   </div>
 
   <div class="err" id="eMain" style="text-align:center">فضلًا عبّئ الحقول المطلوبة (*) — Please fill in the required fields</div>
@@ -231,9 +236,12 @@ function sync(){const k=new Set([...document.querySelectorAll('#svc input:checke
  document.getElementById('glassBox').classList.toggle('on',k.has('glass'));
  document.getElementById('pestBox').classList.toggle('on',k.has('pest'));}
 document.getElementById('svc').addEventListener('change',sync);sync();
+document.querySelectorAll('input[name=by]').forEach(r=>r.addEventListener('change',()=>{const st=r.value==='موظف أوزون'&&r.checked;if(!r.checked)return;
+ document.getElementById('byLbl').innerHTML=st?'اسم موظف أوزون (المعاين) <span class="en">OZONE staff name (surveyor)</span> *':'اسم العميل <span class="en">Client name</span> *';}));
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>(f.elements[n]?.value||'').trim();
  const freq=(f.querySelector('input[name=freq]:checked')||{}).value;
- const ok=v('name')&&v('brand')&&v('phone')&&freq;
+ const by=(f.querySelector('input[name=by]:checked')||{}).value||'العميل';
+ const ok=v('name')&&v('brand')&&v('phone')&&freq&&v('staff');
  document.getElementById('eFreq').style.display=freq?'none':'block';
  document.getElementById('eMain').style.display=ok?'none':'block';
  if(!ok)return;
@@ -249,7 +257,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
  if(on('glassBox')){if(v('glassH'))L.push(`ارتفاع الزجاج: ${v('glassH')} م`);if(v('glassA'))L.push(`مساحة الزجاج: ${v('glassA')} م²`);L.push(`الزجاج: ${v('glassSide')}`);}
  if(on('pestBox'))L.push(`مكافحة الحشرات: ${pests.join('، ')||'—'}`);
  if(v('area'))L.push(`المساحة الإجمالية: ${v('area')} م²`);
- L.push(`وقت المعاينة: ${v('time')}`);if(v('notes'))L.push(`ملاحظات: ${v('notes')}`);if(v('staff'))L.push(`موظف أوزون (المعاين): ${v('staff')}`);
+ L.push(`وقت المعاينة: ${v('time')}`);if(v('notes'))L.push(`ملاحظات: ${v('notes')}`);L.push(by==='موظف أوزون'?`عبّأ المعاينة: موظف أوزون — ${v('staff')}`:`عبّأ المعاينة: العميل — ${v('staff')}`);
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');
  document.getElementById('formBox').style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);});
 </script>
