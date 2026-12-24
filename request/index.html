@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوزون — طلب خدمة / معاينة</title>
+<meta name="description" content="نموذج طلب خدمة ومعاينة من أوزون لإدارة المرافق والصيانة والتشغيل">
+<meta name="theme-color" content="#06142b">
+<style>
+:root{--navy:#06142b;--card:#0f2340;--line:rgba(255,255,255,.14);--cyan:#3fb6e8;--green:#7cc243;--txt:#eaf1fa;--mut:#9fb3cc}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--navy)}
+body{font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#123a6b 0%,var(--navy) 60%);color:var(--txt);min-height:100vh;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+header img{height:74px}
+header .k{font-family:"Avenir Next",Arial,sans-serif;font-size:11px;color:var(--cyan);font-weight:700;text-align:left;direction:ltr;line-height:1.5}
+.bar{width:70px;height:5px;border-radius:3px;background:linear-gradient(270deg,var(--cyan),var(--green));margin:6px 0 14px}
+h1{font-size:27px;line-height:1.35;font-weight:800}
+h1 .g{color:var(--green)}
+.sub{color:var(--mut);font-size:15px;margin:8px 0 20px}
+form{display:flex;flex-direction:column;gap:14px}
+.sec{background:rgba(15,35,64,.75);border:1px solid var(--line);border-radius:18px;padding:18px}
+.sec h2{font-size:16px;color:var(--green);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+label:first-of-type{margin-top:0}
+label small{color:var(--mut);font-weight:400}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--txt);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(63,182,232,.2)}
+select option{color:#000}
+textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;font-size:14px;cursor:pointer}
+.chips input{display:none}
+.chips span{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.15s}
+.chips input:checked+span{background:linear-gradient(135deg,rgba(63,182,232,.35),rgba(124,194,67,.35));border-color:var(--green);color:#fff}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.freq label{margin:0;cursor:pointer}
+.freq input{display:none}
+.freq div{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:rgba(255,255,255,.04);font-weight:700;font-size:14px}
+.freq div b{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.freq input:checked+div{border-color:var(--green);background:linear-gradient(135deg,rgba(63,182,232,.28),rgba(124,194,67,.28))}
+.branch{border:1px dashed var(--line);border-radius:14px;padding:12px;margin-top:10px;position:relative}
+.branch .n{font-size:13px;color:var(--cyan);font-weight:700;margin-bottom:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loc{margin-top:8px;font-size:13px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cyan);cursor:pointer;font-family:inherit}
+.add{margin-top:10px;width:100%;padding:11px;border-radius:12px;border:1px dashed var(--green);background:transparent;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
+.go{margin-top:6px;padding:16px;border:0;border-radius:16px;font:inherit;font-size:18px;font-weight:800;color:#06142b;background:linear-gradient(135deg,var(--cyan),var(--green));cursor:pointer;box-shadow:0 10px 30px rgba(124,194,67,.25)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
+.err{color:#ff8a8a;font-size:13px;margin-top:6px;display:none}
+#done{display:none;text-align:center;padding:40px 18px}
+#done .ok{width:86px;height:86px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,var(--cyan),var(--green));color:#06142b;font-weight:900}
+#done h2{font-size:24px;margin-bottom:8px}
+#done p{color:var(--mut)}
+#done a{display:inline-block;margin-top:18px;color:var(--green);font-weight:700;text-decoration:none}
+footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.9}
+footer a{color:var(--cyan);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="logo.png" alt="OZONE GROUP">
+  <div class="k">INTEGRATED FACILITY MANAGEMENT<br>Maintenance · Operations · Smart Tech</div>
+</header>
+
+<div id="formBox">
+<div class="bar"></div>
+<h1>طلب خدمة <span class="g">ومعاينة مجانية</span></h1>
+<p class="sub">عبّ البيانات في أقل من دقيقة، ويوصلك ردّنا وعرضنا على طول.</p>
+
+<form id="f" novalidate>
+  <div class="sec">
+    <h2>👤 بيانات العميل</h2>
+    <label>الاسم <small>*</small></label>
+    <input name="name" required placeholder="مثال: سمير">
+    <label>اسم المطعم / المنشأة <small>*</small></label>
+    <input name="brand" required placeholder="اسم العلامة التجارية">
+    <label>رقم الجوال (واتساب) <small>*</small></label>
+    <input name="phone" type="tel" inputmode="tel" required placeholder="05xxxxxxxx" dir="ltr" style="text-align:right">
+    <label>نوع النشاط</label>
+    <select name="sector">
+      <option>مطعم</option><option>كافيه</option><option>مطبخ مركزي</option><option>فندق</option><option>مستشفى / جهة صحية</option><option>مبنى تجاري / مكاتب</option><option>أخرى</option>
+    </select>
+  </div>
+
+  <div class="sec">
+    <h2>🍳 نوعية الطبخ <small style="color:var(--mut);font-weight:400">(اختر أكثر من نوع)</small></h2>
+    <div class="chips" id="cook">
+      <label><input type="checkbox" value="مشويات وفحم"><span>مشويات وفحم</span></label>
+      <label><input type="checkbox" value="مقالي"><span>مقالي</span></label>
+      <label><input type="checkbox" value="مندي ومظبي"><span>مندي ومظبي</span></label>
+      <label><input type="checkbox" value="شاورما"><span>شاورما</span></label>
+      <label><input type="checkbox" value="برجر"><span>برجر</span></label>
+      <label><input type="checkbox" value="بيتزا ومعجنات (أفران)"><span>بيتزا ومعجنات</span></label>
+      <label><input type="checkbox" value="مأكولات بحرية"><span>مأكولات بحرية</span></label>
+      <label><input type="checkbox" value="آسيوي"><span>آسيوي</span></label>
+      <label><input type="checkbox" value="إيطالي / عالمي"><span>إيطالي / عالمي</span></label>
+      <label><input type="checkbox" value="شعبي / بيتي"><span>شعبي / بيتي</span></label>
+      <label><input type="checkbox" value="حلويات ومخبوزات"><span>حلويات ومخبوزات</span></label>
+      <label><input type="checkbox" value="مشروبات وكافيه"><span>مشروبات وكافيه</span></label>
+    </div>
+    <label style="margin-top:12px">أخرى <small>(اختياري)</small></label>
+    <input name="cookOther" placeholder="اكتب نوع الطبخ إذا ما لقيته فوق">
+  </div>
+
+  <div class="sec">
+    <h2>📅 عدد مرات الخدمة المطلوبة <small>*</small></h2>
+    <div class="freq">
+      <label><input type="radio" name="freq" value="شهريًا (12 زيارة في السنة)"><div>شهريًا<b>12 زيارة في السنة</b></div></label>
+      <label><input type="radio" name="freq" value="شهر إيه وشهر لا (6 زيارات في السنة)"><div>شهر إيه وشهر لا<b>6 زيارات في السنة</b></div></label>
+      <label><input type="radio" name="freq" value="كل 3 شهور (4 زيارات في السنة)"><div>كل 3 شهور<b>4 زيارات في السنة</b></div></label>
+      <label><input type="radio" name="freq" value="زيارة واحدة / حسب الطلب"><div>مرة واحدة<b>حسب الطلب</b></div></label>
+    </div>
+    <div class="err" id="eFreq">اختر عدد مرات الخدمة</div>
+  </div>
+
+  <div class="sec">
+    <h2>📍 الفروع ومواقعها</h2>
+    <label>عدد الفروع <small>*</small></label>
+    <input name="count" id="count" type="number" min="1" max="200" value="1" inputmode="numeric">
+    <div id="branches"></div>
+    <button type="button" class="add" id="addB">+ إضافة فرع</button>
+  </div>
+
+  <div class="sec">
+    <h2>📝 تفاصيل إضافية</h2>
+    <label>الخدمات المطلوبة</label>
+    <div class="chips" id="svc">
+      <label><input type="checkbox" value="تنظيف الهود والدكت" checked><span>تنظيف الهود والدكت</span></label>
+      <label><input type="checkbox" value="صيانة الشفاطات والمراوح"><span>صيانة الشفاطات</span></label>
+      <label><input type="checkbox" value="تكييف وتهوية"><span>تكييف وتهوية</span></label>
+      <label><input type="checkbox" value="كهرباء وسباكة"><span>كهرباء وسباكة</span></label>
+      <label><input type="checkbox" value="صيانة معدات المطبخ"><span>معدات المطبخ</span></label>
+      <label><input type="checkbox" value="مكافحة حشرات ونظافة"><span>مكافحة ونظافة</span></label>
+    </div>
+    <label style="margin-top:12px">أنسب وقت للمعاينة</label>
+    <select name="time"><option>أي وقت</option><option>الصباح</option><option>الظهر</option><option>بعد العصر</option><option>بعد إغلاق المطبخ (ليلًا)</option></select>
+    <label>ملاحظات</label>
+    <textarea name="notes" placeholder="أي تفاصيل تساعدنا نجهز لك العرض"></textarea>
+    <label>عبّأه موظف أوزون <small>(للفريق فقط، اختياري)</small></label>
+    <input name="staff" placeholder="اسم الموظف">
+  </div>
+
+  <div class="err" id="eMain" style="text-align:center">فضلًا عبّ الحقول المطلوبة (*)</div>
+  <button class="go" type="submit">إرسال الطلب ✓</button>
+  <p class="note">بالضغط على إرسال تنفتح لك محادثة واتساب مع فريق أوزون والطلب جاهز، اضغط إرسال فيها.</p>
+</form>
+</div>
+
+<div id="done">
+  <div class="ok">✓</div>
+  <h2>وصلنا طلبك، شكرًا لك 🌹</h2>
+  <p>فريق أوزون بيرد عليك على طول، ونرتب معك المعاينة المجانية ونجهز لك العرض.</p>
+  <a href="/profile/">تعرّف على أوزون أكثر ←</a>
+</div>
+
+<footer>
+  أوزون — إدارة مرافق وصيانة وتشغيل متكاملة<br>
+  <a href="https://wa.me/966565566622">0565566622</a> · <a href="mailto:info@ozonegroup.com.sa">info@ozonegroup.com.sa</a> · <a href="/profile/">ozonegroup.com.sa</a>
+</footer>
+</div>
+
+<script>
+const WA='966565566622';
+const box=document.getElementById('branches'),cnt=document.getElementById('count');
+function branchHTML(i){return `<div class="branch" data-i="${i}"><div class="n">الفرع ${i}</div>
+<div class="row"><input class="city" placeholder="المدينة"><input class="dist" placeholder="الحي"></div>
+<div class="row" style="margin-top:8px"><input class="hoods" type="number" min="0" inputmode="numeric" placeholder="عدد الهودات"><input class="map" placeholder="رابط الموقع (اختياري)" dir="ltr"></div>
+<button type="button" class="loc">📍 استخدم موقعي الحالي</button></div>`}
+function render(n){n=Math.max(1,Math.min(50,n|0));const cur=box.children.length;
+ for(let i=cur+1;i<=n;i++)box.insertAdjacentHTML('beforeend',branchHTML(i));
+ while(box.children.length>n)box.lastElementChild.remove();}
+render(1);
+cnt.addEventListener('input',()=>render(+cnt.value||1));
+document.getElementById('addB').onclick=()=>{cnt.value=(+cnt.value||1)+1;render(+cnt.value)};
+box.addEventListener('click',e=>{if(!e.target.classList.contains('loc'))return;const b=e.target.closest('.branch'),btn=e.target;
+ if(!navigator.geolocation){btn.textContent='الموقع غير متاح';return}
+ btn.textContent='جاري تحديد الموقع…';
+ navigator.geolocation.getCurrentPosition(p=>{b.querySelector('.map').value=`https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;btn.textContent='✓ تم إضافة الموقع'},()=>{btn.textContent='تعذّر تحديد الموقع'},{enableHighAccuracy:true,timeout:10000})});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>(f.elements[n]?.value||'').trim();
+ const freq=(f.querySelector('input[name=freq]:checked')||{}).value;
+ const ok=v('name')&&v('brand')&&v('phone')&&freq;
+ document.getElementById('eFreq').style.display=freq?'none':'block';
+ document.getElementById('eMain').style.display=ok?'none':'block';
+ if(!ok)return;
+ const cook=[...document.querySelectorAll('#cook input:checked')].map(x=>x.value);if(v('cookOther'))cook.push(v('cookOther'));
+ const svc=[...document.querySelectorAll('#svc input:checked')].map(x=>x.value);
+ const br=[...box.children].map((b,i)=>{const q=c=>b.querySelector(c).value.trim();return `  ${i+1}) ${[q('.city'),q('.dist')].filter(Boolean).join(' - ')||'—'}${q('.hoods')?` | هودات: ${q('.hoods')}`:''}${q('.map')?`\n     ${q('.map')}`:''}`}).join('\n');
+ const msg=`*طلب خدمة جديد — أوزون*
+الاسم: ${v('name')}
+المنشأة: ${v('brand')}
+الجوال: ${v('phone')}
+النشاط: ${v('sector')}
+نوعية الطبخ: ${cook.join('، ')||'—'}
+عدد مرات الخدمة: ${freq}
+عدد الفروع: ${box.children.length}
+الفروع:
+${br}
+الخدمات: ${svc.join('، ')||'—'}
+وقت المعاينة: ${v('time')}${v('notes')?`\nملاحظات: ${v('notes')}`:''}${v('staff')?`\nعبّأه: ${v('staff')}`:''}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+ document.getElementById('formBox').style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);});
+</script>
+</body>
+</html>
