@@ -184,7 +184,7 @@ footer a{color:var(--cyan);text-decoration:none}
     <select name="time"><option>أي وقت — Anytime</option><option>الصباح — Morning</option><option>الظهر — Midday</option><option>بعد العصر — Afternoon</option><option>بعد إغلاق المطبخ — After closing</option></select>
     <label>ملاحظات <span class="en">Notes</span></label>
     <textarea name="notes"></textarea>
-    <label>اسم موظف أوزون (إن وُجد) <span class="en">OZONE staff name (if any)</span></label>
+    <label>اسم موظف أوزون (المعاين) <span class="en">OZONE staff name (surveyor)</span></label>
     <input name="staff">
   </div>
 
@@ -249,7 +249,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
  if(on('glassBox')){if(v('glassH'))L.push(`ارتفاع الزجاج: ${v('glassH')} م`);if(v('glassA'))L.push(`مساحة الزجاج: ${v('glassA')} م²`);L.push(`الزجاج: ${v('glassSide')}`);}
  if(on('pestBox'))L.push(`مكافحة الحشرات: ${pests.join('، ')||'—'}`);
  if(v('area'))L.push(`المساحة الإجمالية: ${v('area')} م²`);
- L.push(`وقت المعاينة: ${v('time')}`);if(v('notes'))L.push(`ملاحظات: ${v('notes')}`);if(v('staff'))L.push(`موظف أوزون: ${v('staff')}`);
+ L.push(`وقت المعاينة: ${v('time')}`);if(v('notes'))L.push(`ملاحظات: ${v('notes')}`);if(v('staff'))L.push(`موظف أوزون (المعاين): ${v('staff')}`);
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');
  document.getElementById('formBox').style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);});
 </script>
