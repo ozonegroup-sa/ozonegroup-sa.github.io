@@ -244,8 +244,8 @@ function showThanks(P,url){const en=LANG==='en',nm=(P.rec||'').split(' ')[0];con
  :`<div class="ic">🌷</div><h2>شكرًا لك${nm?' يا '+esc(nm):''}!</h2><p>تقييمك وصل لإدارة أوزون، ورأيك يساعدنا نخدمكم بشكل أفضل في كل زيارة.</p>`)
  +`<div class="sm">🏢 ${esc(P.c)} — ${esc(P.b)}<br><span class="st2">${'★'.repeat(P.ov)}${'☆'.repeat(5-P.ov)}</span> ${P.ov}/5${P.n?'<br>📝 '+esc(P.n):''}${P.n?'<br>'+(en?'✅ Your note is with our quality team and will be followed up.':'✅ ملاحظتك عند فريق الجودة وبنتابعها.'):''}</div>`
  +(DOC?`<img src="${URL.createObjectURL(DOC)}"><button type="button" class="btn big" id="sendDoc">${en?'📸 Send the sheet photo to OZONE':'📸 أرسل صورة المستند لأوزون'}</button><p style="font-size:12.5px">${en?'WhatsApp opens — choose the OZONE chat (at the top).':'بينفتح لك الواتساب — اختر محادثة أوزون (أول وحدة فوق).'}</p>`:'')
- +`<a class="btn alt" href="${url}" target="_blank">${en?'📄 View your report':'📄 اعرض تقريرك'}</a>`
- +`<button type="button" class="btn alt" id="resend">${en?'🔁 Resend on WhatsApp':'🔁 لو ما انفتح الواتساب، اضغط هنا'}</button>`
+ +`<a class="btn alt" href="${url}" target="_blank">${en?'📄 A copy of your rating &amp; signature':'📄 نسخة من تقييمك وتوقيعك'}</a><p style="font-size:12px;margin:-4px 0 8px">${en?'Your rating, notes and signature as OZONE received them — save or print it.':'نفس التقييم والملاحظات والتوقيع اللي وصلت لأوزون، تقدر تحفظها أو تطبعها.'}</p>`
+ +`<button type="button" class="btn alt" id="resend">${en?'📲 Send the rating to OZONE on WhatsApp':'📲 أرسل التقييم لأوزون على الواتساب'}</button><p style="font-size:12px;margin:-4px 0 8px">${en?'Only if WhatsApp did not open by itself after you pressed Send.':'استخدمه بس لو الواتساب ما انفتح لحاله بعد ما ضغطت «إرسال».'}</p>`
  +`<p style="margin-top:14px;font-size:13px">${en?'OZONE GROUP · Facility Management':'أوزون جروب · إدارة المرافق والصيانة والتشغيل'}</p>`;
  $('f').style.display='none';$('hello').classList.remove('on');document.querySelectorAll('#supbox').forEach(e=>e.style.display='none');t.classList.add('on');scrollTo({top:0,behavior:'smooth'})}
 showHello();
