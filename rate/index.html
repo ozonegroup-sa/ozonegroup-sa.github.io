@@ -68,8 +68,19 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
 .mcard .btn{font-size:15px;padding:12px}
 .mcard .btn.alt{color:#06142b;border-color:#06142b}.mcard .btn.alt .en{color:#2a6f97}
 .pre{background:rgba(124,194,67,.14);border:1px solid var(--green);border-radius:12px;padding:10px 14px;font-size:14px;display:none}.pre.on{display:block}
-</style></head><body><div class="wrap">
-<header><img src="/request/logo.png" alt="OZONE"><div class="k">OZONE GROUP<br>SERVICE RATING<br>تقييم الخدمة</div></header>
+
+.lang{position:absolute;top:12px;right:14px;z-index:5;background:rgba(255,255,255,.1);border:1px solid var(--cyan);color:#fff;border-radius:999px;padding:6px 14px;font:700 14px "Avenir Next","SF Arabic",Arial,sans-serif;cursor:pointer;display:flex;gap:6px;align-items:center}
+.lang b{color:var(--cyan)}
+.wrap{position:relative;padding-top:56px}
+body:not(.EN) .en{display:none!important}
+body.EN .ar{display:none!important}
+body.EN .en{all:unset;display:inline}
+body.EN h1 .en{display:inline}
+body.EN button.send .en{color:#06142b}
+body.EN .btn .en,body.EN .mcard .en{display:inline}
+body.EN{font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+</style></head><body><div class="wrap"><button type="button" class="lang" id="langBtn">🌐 <span id="langTxt">English</span></button>
+<header><img src="/request/logo.png" alt="OZONE"><div class="k">OZONE GROUP<br>SERVICE RATING<br><span class="ar">تقييم الخدمة</span></div></header>
 <div class="bar"></div>
 <h1>تقييم خدمة <span class="g">أوزون</span> واستلام الفرع<span class="en">OZONE Service Rating &amp; Branch Handover</span></h1>
 <p class="sub">حيّاك الله 🌷 نرجو من مسؤول الفرع (المدير أو الحارس أو المعني) تقييم الزيارة بعد توقيع ورقة الإنجاز. دقيقة واحدة، وتقييمك يوصل لإدارة أوزون مباشرة.<span class="en">Welcome! The branch manager, guard or person in charge rates the visit after signing the completion sheet. It takes one minute and goes straight to OZONE management.</span></p>
@@ -78,7 +89,7 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
 <p class="sub" style="margin:0 0 10px;font-size:13.5px">عبّ المطعم والفرع واسمك تحت في «بيانات الزيارة»، بعدها اختر:<span class="en">Fill the restaurant, branch and your name below, then choose:</span></p>
 <button type="button" class="btn" id="bQR">📱 اعرض QR كود<span class="en">Show QR code — the guard scans it (on site)</span></button>
 <button type="button" class="btn alt" id="bLink">🔗 أرسل الرابط على الواتساب<span class="en">Send the link on WhatsApp (guard not on site)</span></button>
-<div class="err" id="eSup">اختر المطعم والفرع أولًا · Choose the restaurant and branch first</div>
+<div class="err bi" id="eSup">اختر المطعم والفرع أولًا · Choose the restaurant and branch first</div>
 </details>
 
 <form id="f" novalidate>
@@ -87,7 +98,7 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
 <div id="modeSel">
 <label>المطعم *<span class="en">Restaurant</span></label><select id="client"><option value="">اختر المطعم · Choose</option></select>
 <input id="clientOther" class="cond" placeholder="اكتب اسم المطعم · Restaurant name" style="margin-top:8px">
-<div class="row"><div><label>المنطقة *<span class="en">Region</span></label><select id="city"><option value="">اختر المطعم أولًا</option></select></div><div><label>الفرع *<span class="en">Branch</span></label><select id="branch"><option value="">اختر المنطقة أولًا</option></select><input id="branchOther" class="cond" placeholder="اكتب اسم الفرع · Branch name" style="margin-top:8px"></div></div>
+<div class="row"><div><label>المنطقة *<span class="en">Region</span></label><select id="city"><option value="">اختر المطعم أولًا · Choose restaurant first</option></select></div><div><label>الفرع *<span class="en">Branch</span></label><select id="branch"><option value="">اختر المنطقة أولًا · Choose region first</option></select><input id="branchOther" class="cond" placeholder="اكتب اسم الفرع · Branch name" style="margin-top:8px"></div></div>
 </div>
 <div id="modeTxt">
 <label>اسم المطعم *<span class="en">Restaurant name</span></label><input id="tClient" placeholder="اكتب اسم المطعم · Restaurant name">
@@ -117,7 +128,7 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
 <div class="sec" id="secSig"><h2>✍️ الاستلام والتوقيع <span class="en">Handover &amp; signature</span></h2>
 <div class="row"><div><label>اسمك *<span class="en">Your name</span></label><input id="rec"></div><div><label>صفتك *<span class="en">Position</span></label><select id="recPos"><option value="">اختر · Choose</option><option value="مدير الفرع · Branch manager">مدير الفرع · Branch manager</option><option value="مساعد المدير · Assistant manager">مساعد المدير · Assistant manager</option><option value="الحارس · Guard">الحارس · Guard</option><option value="مسؤول المطبخ · Kitchen supervisor">مسؤول المطبخ · Kitchen supervisor</option><option value="أخرى · Other">أخرى · Other</option></select></div></div>
 <label>جوالك *<span class="en">Mobile</span></label><input id="recMob" type="tel" inputmode="tel" placeholder="05xxxxxxxx">
-<label>توقيعك *<span class="en">Signature</span></label><canvas class="pad" id="p2"></canvas><div class="padrow"><span>وقّع بإصبعك على الشاشة · Sign with your finger</span><button type="button" class="clr" data-p="p2">مسح · Clear</button></div>
+<label>توقيعك *<span class="en">Signature</span></label><canvas class="pad" id="p2"></canvas><div class="padrow"><span class="bi">وقّع بإصبعك على الشاشة · Sign with your finger</span><button type="button" class="clr bi" data-p="p2">مسح · Clear</button></div>
 <label class="ok" style="margin-top:14px"><input type="checkbox" id="agree"><span>أقر باستلام الفرع بعد انتهاء الخدمة، وإن الورقة اليدوية انوقّعت وانختمت.<span class="en" style="display:block">I confirm receiving the branch after the service, and that the paper sheet was signed and stamped.</span></span></label>
 </div>
 <div class="errbox" id="errbox"></div>
@@ -131,7 +142,7 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
 <h3>صوّر الكود بكاميرا جوالك<span class="en">Scan with your phone camera</span></h3>
 <div id="qr"></div>
 <p id="qrInfo"></p>
-<button type="button" class="btn alt" id="bClose">إغلاق · Close</button>
+<button type="button" class="btn alt bi" id="bClose">إغلاق · Close</button>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
@@ -147,7 +158,7 @@ if(SEL){
  cs.innerHTML='<option value="">اختر المطعم · Choose</option>'+Object.keys(CL).map(k=>`<option>${k}</option>`).join('');
  const RO=[...new Set(Object.values(CL).flat().map(b=>b[1]))];
  window.fillB=()=>{const L=CL[cs.value]||[];const rr=RO.filter(r=>L.some(b=>b[1]===r));rs.innerHTML=(L.length?'<option value="">اختر المنطقة · Choose</option>':'<option value="">—</option>')+rr.map(r=>`<option value="${r}">${r}${REN[r]?' · '+REN[r]:''}</option>`).join('');if(rr.length===1)rs.value=rr[0];fillBr()};
- window.fillBr=()=>{const L=CL[cs.value]||[];const r=rs.value;bs.innerHTML=(r?'<option value="">اختر الفرع · Choose</option>':'<option value="">اختر المنطقة أولًا</option>')+(r?L.map((b,i)=>b[1]===r?`<option value="${i}">${b[0]}</option>`:'').join('')+'<option value="__o">فرع آخر · Other</option>':'');$('branchOther').classList.remove('on')};
+ window.fillBr=()=>{const L=CL[cs.value]||[];const r=rs.value;bs.innerHTML=(r?'<option value="">اختر الفرع · Choose</option>':'<option value="">اختر المنطقة أولًا · Choose region first</option>')+(r?L.map((b,i)=>b[1]===r?`<option value="${i}">${b[0]}</option>`:'').join('')+'<option value="__o">فرع آخر · Other</option>':'');$('branchOther').classList.remove('on')};
  rs.onchange=fillBr;cs.onchange=fillB;bs.onchange=()=>$('branchOther').classList.toggle('on',bs.value==='__o');
 }
 const cName=()=>SEL?cs.value:$('tClient').value.trim();
@@ -169,7 +180,7 @@ let xv=0;document.querySelectorAll('#xm button').forEach(b=>b.onclick=()=>{xv=+b
 const starV=()=>{const r=document.querySelector('#stars input:checked');return r?+r.value:0};
 const isLow=()=>{const v=starV();return (v>0&&v<5)||C.some((c,i)=>cv[i]&&cv[i]<5)};
 function upd(){$('why').classList.toggle('on',isLow())}
-document.querySelectorAll('#stars input').forEach(i=>i.addEventListener('change',()=>{const v=+i.value;$('rtxt').textContent=words[v]+' — '+v+'/5';$('rtxt').style.color=v>=4?'#7cc243':v==3?'#f6c343':'#ff6b6b';$('secStar').classList.remove('bad');upd()}));
+document.querySelectorAll('#stars input').forEach(i=>i.addEventListener('change',()=>{const v=+i.value;$('rtxt').textContent=pick(words[v])+' — '+v+'/5';$('rtxt').style.color=v>=4?'#7cc243':v==3?'#f6c343':'#ff6b6b';$('secStar').classList.remove('bad');upd()}));
 function pad(id){const c=$(id),x=c.getContext('2d');let d=false,used=false;const fit=()=>{const r=c.getBoundingClientRect();if(!r.width)return;c.width=r.width*2;c.height=r.height*2;x.setTransform(2,0,0,2,0,0);x.lineWidth=2.2;x.lineCap='round';x.strokeStyle='#06142b'};fit();
 const p=e=>{const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top]};
 const s=e=>{if(!c.width||c.width<10)fit();d=true;used=true;const[a,b]=p(e);x.beginPath();x.moveTo(a,b);e.preventDefault()},m=e=>{if(!d)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke();e.preventDefault()},u=()=>d=false;
@@ -177,6 +188,21 @@ c.addEventListener('mousedown',s);c.addEventListener('mousemove',m);addEventList
 return{clear(){x.clearRect(0,0,c.width,c.height);used=false},get used(){return used}}}
 const pads={p2:pad('p2')};
 document.querySelectorAll('.clr').forEach(b=>b.onclick=()=>pads[b.dataset.p].clear());
+/* language toggle */
+let LANG=(q.get('lang')||localStorage.getItem('ozLang')||'ar');
+const pick=t=>{if(!t||t.indexOf(' · ')<0)return t;const p=t.split(' · ');return LANG==='en'?p.slice(1).join(' · '):p[0]};
+function wrapAr(){document.querySelectorAll('.en').forEach(en=>{const par=en.parentElement;if(!par||par.dataset.w)return;par.dataset.w=1;const sp=document.createElement('span');sp.className='ar';[...par.childNodes].forEach(n=>{if(n!==en&&!(n.classList&&n.classList.contains('en')))sp.appendChild(n)});par.insertBefore(sp,par.firstChild);if(/\*/.test(sp.textContent)&&!/\*/.test(en.textContent))en.textContent+=' *'})}
+function applyLang(){document.body.classList.toggle('EN',LANG==='en');document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';$('langTxt').textContent=LANG==='en'?'عربي':'English';
+ document.querySelectorAll('option').forEach(o=>{if(o.dataset.o===undefined)o.dataset.o=o.textContent;o.textContent=pick(o.dataset.o)});
+ document.querySelectorAll('[placeholder]').forEach(i=>{if(i.dataset.p===undefined)i.dataset.p=i.placeholder;i.placeholder=pick(i.dataset.p)});
+ document.querySelectorAll('.bi').forEach(e=>{if(e.dataset.o===undefined)e.dataset.o=e.textContent;e.textContent=pick(e.dataset.o)});
+ const r=starV();$('rtxt').textContent=r?pick(words[r])+' — '+r+'/5':pick('اختر التقييم · Choose a rating');
+ document.title=LANG==='en'?'OZONE — Service Rating & Branch Handover':'أوزون — تقييم الخدمة واستلام الفرع';
+ if($('errbox').classList.contains('on'))$('f').requestSubmit&&0}
+$('langBtn').onclick=()=>{LANG=LANG==='en'?'ar':'en';localStorage.setItem('ozLang',LANG);applyLang()};
+if(SEL){const _fb=fillB,_fr=fillBr;window.fillB=()=>{_fb();applyLang()};window.fillBr=()=>{_fr();applyLang()};rs.onchange=fillBr;cs.onchange=fillB}
+wrapAr();applyLang();
+
 /* supervisor: QR + link */
 function supURL(){const c=cName(),b=bName();if(!c||!b){$('eSup').style.display='block';return null}$('eSup').style.display='none';
  const u=new URL(location.origin+location.pathname);u.searchParams.set('c',c);u.searchParams.set('b',b);if(cityV())u.searchParams.set('r',cityV());if($('sup').value.trim())u.searchParams.set('sup',$('sup').value.trim());return u.toString()}
@@ -193,7 +219,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const miss=[];let first=
  if(SEL){if(!cName())mark(cs,'المطعم · Restaurant');if(!rs.value)mark(rs,'المنطقة · Region');if(!bName())mark(bs.value==='__o'?$('branchOther'):bs,'الفرع · Branch')}
  else{if(!cName())mark($('tClient'),'المطعم · Restaurant');if(!bName())mark($('tBranch'),'الفرع · Branch');if(!cityV())mark($('tCity'),'المدينة · City')}
  if(!$('date').value)mark($('date'),'التاريخ · Date');
- C.forEach((c,i)=>{if(!cv[i])mark($('cr'+i),c[0])});
+ C.forEach((c,i)=>{if(!cv[i])mark($('cr'+i),c[0]+' · '+c[1])});
  if(!starV())mark($('secStar'),'التقييم العام · Overall rating');
  if(isLow()&&!$('reason').value.trim())mark($('reason'),'الملاحظة · Improvement note');
  if(!$('rec').value.trim())mark($('rec'),'اسمك · Your name');
@@ -202,7 +228,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const miss=[];let first=
  if(!pads.p2.used)mark($('p2'),'التوقيع · Signature');
  if(!$('agree').checked)mark($('agree').closest('label'),'الإقرار · Confirmation');
  const eb=$('errbox');
- if(miss.length){eb.innerHTML='<b>باقي تعبّي · Please complete:</b><br>'+miss.join('، ');eb.classList.add('on');first.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(miss.length){eb.innerHTML='<b>'+pick('باقي تعبّي · Please complete:')+'</b><br>'+miss.map(pick).join(LANG==='en'?', ':'، ');eb.classList.add('on');first.scrollIntoView({behavior:'smooth',block:'center'});return}
  eb.classList.remove('on');
  const v=starV(),low=isLow();const now=new Date();const ts=now.toISOString();const rid='OZR-'+now.getFullYear().toString().slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
  const flag=v<=3||C.some((c,i)=>cv[i]<=3)?'🔴 تنبيه: تقييم منخفض · Low rating':(low?'🟡 تقييم فيه ملاحظة · Rating with note':'🟢 تقييم ممتاز · Excellent rating');
