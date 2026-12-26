@@ -79,6 +79,21 @@ body.EN h1 .en{display:inline}
 body.EN button.send .en{color:#06142b}
 body.EN .btn .en,body.EN .mcard .en{display:inline}
 body.EN{font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+
+.hello{background:linear-gradient(135deg,rgba(63,182,232,.16),rgba(124,194,67,.12));border:1px solid var(--cyan);border-radius:16px;padding:14px 16px;margin:12px 0;line-height:1.7;display:none}
+.hello.on{display:block}.hello b{color:#fff}.hello q{color:#ffe08a}
+.thanks{display:none;text-align:center;background:rgba(15,35,64,.85);border:1px solid var(--green);border-radius:20px;padding:26px 20px;margin-top:14px}
+.thanks.on{display:block}.thanks .ic{font-size:52px}.thanks h2{font-size:22px;margin:6px 0 8px}
+.thanks p{color:var(--mut);line-height:1.8}.thanks .sm{margin:14px auto 0;background:rgba(255,255,255,.05);border-radius:14px;padding:10px 14px;max-width:360px;font-size:14px;text-align:start}
+.thanks .st2{color:#f6c343;direction:ltr;font-size:24px}
+.thanks .btn{display:block;margin-top:12px}
+
+.cam{display:block;margin-top:14px;border:2px dashed var(--cyan);border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;background:rgba(63,182,232,.07)}
+.cam .ci{font-size:34px}.cam b{display:block;font-size:16px}.cam small{color:var(--mut)}
+.cam.has{border-style:solid;border-color:var(--green)}.cam img{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px;display:none}.cam.has img{display:block;margin:8px auto 0}
+.cam.bad{border-color:var(--red)!important}
+.thanks .big{background:var(--green);color:#06142b;border:0;font-weight:800;font-size:16px}
+.thanks img{max-width:100%;max-height:200px;border-radius:10px;margin-top:8px}
 </style></head><body><div class="wrap"><button type="button" class="lang" id="langBtn">🌐 <span id="langTxt">English</span></button>
 <header><img src="/request/logo.png" alt="OZONE"><div class="k">OZONE GROUP<br>SERVICE RATING<br><span class="ar">تقييم الخدمة</span></div></header>
 <div class="bar"></div>
@@ -92,6 +107,8 @@ body.EN{font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
 <div class="err bi" id="eSup">اختر المطعم والفرع أولًا · Choose the restaurant and branch first</div>
 </details>
 
+<div class="hello" id="hello"></div>
+<div class="thanks" id="thanks"></div>
 <form id="f" novalidate>
 <div class="pre" id="pre">✅ بيانات الزيارة معبّاة من المشرف، كمّل التقييم والتوقيع.<span class="en" style="display:block">Visit details were filled by the supervisor — please complete the rating and signature.</span></div>
 <div class="sec"><h2>🏢 بيانات الزيارة <span class="en">Visit details</span></h2>
@@ -129,6 +146,8 @@ body.EN{font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
 <div class="row"><div><label>اسمك *<span class="en">Your name</span></label><input id="rec"></div><div><label>صفتك *<span class="en">Position</span></label><select id="recPos"><option value="">اختر · Choose</option><option value="مدير الفرع · Branch manager">مدير الفرع · Branch manager</option><option value="مساعد المدير · Assistant manager">مساعد المدير · Assistant manager</option><option value="الحارس · Guard">الحارس · Guard</option><option value="مسؤول المطبخ · Kitchen supervisor">مسؤول المطبخ · Kitchen supervisor</option><option value="أخرى · Other">أخرى · Other</option></select></div></div>
 <label>جوالك *<span class="en">Mobile</span></label><input id="recMob" type="tel" inputmode="tel" placeholder="05xxxxxxxx">
 <label>توقيعك *<span class="en">Signature</span></label><canvas class="pad" id="p2"></canvas><div class="padrow"><span class="bi">وقّع بإصبعك على الشاشة · Sign with your finger</span><button type="button" class="clr bi" data-p="p2">مسح · Clear</button></div>
+<label class="cam" id="camBox" for="docPic"><div class="ci">📸</div><b>صوّر مستند إنهاء الخدمة&nbsp;*<span class="en">Photo of the signed completion sheet *</span></b><small>اضغط هنا وتنفتح الكاميرا<span class="en">Tap here to open the camera</span></small><img id="docPrev" alt=""></label>
+<input type="file" id="docPic" accept="image/*" capture="environment" style="display:none">
 <label class="ok" style="margin-top:14px"><input type="checkbox" id="agree"><span>أقر باستلام الفرع بعد انتهاء الخدمة، وإن الورقة اليدوية انوقّعت وانختمت.<span class="en" style="display:block">I confirm receiving the branch after the service, and that the paper sheet was signed and stamped.</span></span></label>
 </div>
 <div class="errbox" id="errbox"></div>
@@ -183,9 +202,10 @@ function upd(){$('why').classList.toggle('on',isLow())}
 document.querySelectorAll('#stars input').forEach(i=>i.addEventListener('change',()=>{const v=+i.value;$('rtxt').textContent=pick(words[v])+' — '+v+'/5';$('rtxt').style.color=v>=4?'#7cc243':v==3?'#f6c343':'#ff6b6b';$('secStar').classList.remove('bad');upd()}));
 function pad(id){const c=$(id),x=c.getContext('2d');let d=false,used=false;const fit=()=>{const r=c.getBoundingClientRect();if(!r.width)return;c.width=r.width*2;c.height=r.height*2;x.setTransform(2,0,0,2,0,0);x.lineWidth=2.2;x.lineCap='round';x.strokeStyle='#06142b'};fit();
 const p=e=>{const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top]};
-const s=e=>{if(!c.width||c.width<10)fit();d=true;used=true;const[a,b]=p(e);x.beginPath();x.moveTo(a,b);e.preventDefault()},m=e=>{if(!d)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke();e.preventDefault()},u=()=>d=false;
+let st=[],lp=null;const qz=(a,b)=>{const r=c.getBoundingClientRect();return[Math.max(0,Math.min(255,Math.round(a/r.width*255))),Math.max(0,Math.min(255,Math.round(b/r.height*255)))]};
+const s=e=>{if(!c.width||c.width<10)fit();d=true;used=true;const[a,b]=p(e);x.beginPath();x.moveTo(a,b);const k=qz(a,b);st.push([k]);lp=k;e.preventDefault()},m=e=>{if(!d)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke();const k=qz(a,b);if(Math.abs(k[0]-lp[0])+Math.abs(k[1]-lp[1])>=3){st[st.length-1].push(k);lp=k}e.preventDefault()},u=()=>d=false;
 c.addEventListener('mousedown',s);c.addEventListener('mousemove',m);addEventListener('mouseup',u);c.addEventListener('touchstart',s,{passive:false});c.addEventListener('touchmove',m,{passive:false});c.addEventListener('touchend',u);
-return{clear(){x.clearRect(0,0,c.width,c.height);used=false},get used(){return used}}}
+return{clear(){x.clearRect(0,0,c.width,c.height);used=false;st=[]},get used(){return used},get strokes(){return st},get aspect(){const r=c.getBoundingClientRect();return +(r.width/r.height).toFixed(2)}}}
 const pads={p2:pad('p2')};
 document.querySelectorAll('.clr').forEach(b=>b.onclick=()=>pads[b.dataset.p].clear());
 /* language toggle */
@@ -199,9 +219,37 @@ function applyLang(){document.body.classList.toggle('EN',LANG==='en');document.d
  const r=starV();$('rtxt').textContent=r?pick(words[r])+' — '+r+'/5':pick('اختر التقييم · Choose a rating');
  document.title=LANG==='en'?'OZONE — Service Rating & Branch Handover':'أوزون — تقييم الخدمة واستلام الفرع';
  if($('errbox').classList.contains('on'))$('f').requestSubmit&&0}
-$('langBtn').onclick=()=>{LANG=LANG==='en'?'ar':'en';localStorage.setItem('ozLang',LANG);applyLang()};
+$('langBtn').onclick=()=>{LANG=LANG==='en'?'ar':'en';localStorage.setItem('ozLang',LANG);applyLang();if(typeof showHello==='function')showHello()};
 if(SEL){const _fb=fillB,_fr=fillBr;window.fillB=()=>{_fb();applyLang()};window.fillBr=()=>{_fr();applyLang()};rs.onchange=fillBr;cs.onchange=fillB}
 wrapAr();applyLang();
+
+/* document photo */
+let DOC=null;
+$('docPic').onchange=async e=>{const f=e.target.files[0];if(!f)return;DOC=await shrink(f);$('docPrev').src=URL.createObjectURL(DOC);$('camBox').classList.add('has');$('camBox').classList.remove('bad')};
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||f),'image/jpeg',.82)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)})}
+async function shareDoc(P){if(!DOC)return;const file=new File([DOC],`OZONE-${P.id}.jpg`,{type:'image/jpeg'});const cap=`📸 مستند إنهاء الخدمة — ${P.c} / ${P.b} — ${P.d}\n🆔 ${P.id}`;
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:cap});return true}catch(e){return false}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();return false}
+/* memory of last rating on this phone + thank-you */
+let PREV=null;try{PREV=JSON.parse(localStorage.getItem('ozLast')||'null')}catch(e){}
+function showHello(){const h=$('hello');if(!PREV){h.classList.remove('on');return}
+ const nm=PREV.rec?PREV.rec.split(' ')[0]:'';const en=LANG==='en';
+ h.innerHTML=en?`<b>Welcome back${nm?' '+esc(nm):''} 👋</b><br>How was our visit this time?`+(PREV.n?`<br>Last time (${esc(PREV.d)}) you noted: <q>${esc(PREV.n)}</q><br>We hope everything was just the way you like it this time 🌷`:'')
+ :`<b>هلا والله${nm?' '+esc(nm):''} 👋</b><br>طمّنا، كيف كانت الزيارة هالمرة؟`+(PREV.n?`<br>المرة الماضية (${esc(PREV.d)}) كانت عندك ملاحظة: <q>${esc(PREV.n)}</q><br>إن شاء الله كانت الأمور هالمرة على ما تحب 🌷`:'');
+ h.classList.add('on')}
+function esc(t){return String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+if(PREV){if(PREV.rec&&!$('rec').value)$('rec').value=PREV.rec;if(PREV.pos)$('recPos').value=PREV.pos;if(PREV.mob)$('recMob').value=PREV.mob}
+function showThanks(P,url){const en=LANG==='en',nm=(P.rec||'').split(' ')[0];const t=$('thanks');
+ t.innerHTML=(en?`<div class="ic">🌷</div><h2>Thank you${nm?', '+esc(nm):''}!</h2><p>Your rating reached OZONE management. Your feedback helps us serve you better every visit.</p>`
+ :`<div class="ic">🌷</div><h2>شكرًا لك${nm?' يا '+esc(nm):''}!</h2><p>تقييمك وصل لإدارة أوزون، ورأيك يساعدنا نخدمكم بشكل أفضل في كل زيارة.</p>`)
+ +`<div class="sm">🏢 ${esc(P.c)} — ${esc(P.b)}<br><span class="st2">${'★'.repeat(P.ov)}${'☆'.repeat(5-P.ov)}</span> ${P.ov}/5${P.n?'<br>📝 '+esc(P.n):''}${P.n?'<br>'+(en?'✅ Your note is with our quality team and will be followed up.':'✅ ملاحظتك عند فريق الجودة وبنتابعها.'):''}</div>`
+ +(DOC?`<img src="${URL.createObjectURL(DOC)}"><button type="button" class="btn big" id="sendDoc">${en?'📸 Send the sheet photo to OZONE':'📸 أرسل صورة المستند لأوزون'}</button><p style="font-size:12.5px">${en?'WhatsApp opens — choose the OZONE chat (at the top).':'بينفتح لك الواتساب — اختر محادثة أوزون (أول وحدة فوق).'}</p>`:'')
+ +`<a class="btn alt" href="${url}" target="_blank">${en?'📄 View your report':'📄 اعرض تقريرك'}</a>`
+ +`<button type="button" class="btn alt" id="resend">${en?'🔁 Resend on WhatsApp':'🔁 لو ما انفتح الواتساب، اضغط هنا'}</button>`
+ +`<p style="margin-top:14px;font-size:13px">${en?'OZONE GROUP · Facility Management':'أوزون جروب · إدارة المرافق والصيانة والتشغيل'}</p>`;
+ $('f').style.display='none';$('hello').classList.remove('on');document.querySelectorAll('#supbox').forEach(e=>e.style.display='none');t.classList.add('on');scrollTo({top:0,behavior:'smooth'})}
+showHello();
+
 
 /* supervisor: QR + link */
 function supURL(){const c=cName(),b=bName();if(!c||!b){$('eSup').style.display='block';return null}$('eSup').style.display='none';
@@ -226,24 +274,32 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const miss=[];let first=
  if(!$('recPos').value)mark($('recPos'),'صفتك · Position');
  const mob=$('recMob').value.replace(/[^0-9]/g,'').replace(/^966/,'0');if(!/^05\d{8}$/.test(mob))mark($('recMob'),'جوالك (05xxxxxxxx) · Mobile');
  if(!pads.p2.used)mark($('p2'),'التوقيع · Signature');
+ if(!DOC){$('camBox').classList.add('bad');mark($('camBox'),'صورة مستند إنهاء الخدمة · Completion sheet photo')}
  if(!$('agree').checked)mark($('agree').closest('label'),'الإقرار · Confirmation');
  const eb=$('errbox');
  if(miss.length){eb.innerHTML='<b>'+pick('باقي تعبّي · Please complete:')+'</b><br>'+miss.map(pick).join(LANG==='en'?', ':'، ');eb.classList.add('on');first.scrollIntoView({behavior:'smooth',block:'center'});return}
  eb.classList.remove('on');
  const v=starV(),low=isLow();const now=new Date();const ts=now.toISOString();const rid='OZR-'+now.getFullYear().toString().slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
- const flag=v<=3||C.some((c,i)=>cv[i]<=3)?'🔴 تنبيه: تقييم منخفض · Low rating':(low?'🟡 تقييم فيه ملاحظة · Rating with note':'🟢 تقييم ممتاز · Excellent rating');
- const msg=`${flag}
-📋 تقييم خدمة أوزون — استلام فرع · OZONE Service Rating
-المطعم · Restaurant: ${cName()}
-الفرع · Branch: ${bName()}${cityV()?' — '+cityV():''}
-التاريخ · Date: ${$('date').value}
-مشرف أوزون · Supervisor: ${$('sup').value||'—'}
-${C.map((c,i)=>`• ${c[0]} · ${c[1]}: ${'★'.repeat(cv[i])}${'☆'.repeat(5-cv[i])} (${cv[i]})`).join('\n')}
-⭐ التقييم العام · Overall: ${'★'.repeat(v)}${'☆'.repeat(5-v)} (${v}/5 — ${words[v]})
-${low?'الملاحظة · Note: '+$('reason').value+'\n':''}${xv||$('xnote').value.trim()?'💬 ملاحظات أخرى · Other: '+(xv?'★'.repeat(xv)+'☆'.repeat(5-xv)+' ('+xv+') ':'')+($('xnote').value.trim()||'')+'\n':''}المستلم · Received by: ${$('rec').value} — ${$('recPos').value} — ${mob}
-✍️ موقّع إلكترونيًا ✓ وأقر باستلام الفرع · Signed electronically
-🆔 ${rid}
-—
-#OZR|v1|${rid}|${ts}|${cName()}|${cityV()}|${bName()}|${$('sup').value.trim()}|${$('rec').value.trim()}|${$('recPos').value}|${mob}|${C.map((c,i)=>cv[i]).join(',')}|${v}|${xv}|${(low?$('reason').value:'').replace(/[|\n]/g,' ')}|${$('xnote').value.replace(/[|\n]/g,' ')}|${q.get('c')?'QR/LINK':'DIRECT'}`;
- location.href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(msg);});
+ const lvl=v<=3||C.some((c,i)=>cv[i]<=3)?'r':(low?'y':'g');
+ const sig=[];pads.p2.strokes.forEach(k=>{if(sig.length)sig.push(-1);k.forEach(pt=>sig.push(pt[0],pt[1]))});
+ const P={v:1,id:rid,ts,c:cName(),r:cityV(),b:bName(),d:$('date').value,sup:$('sup').value.trim(),rec:$('rec').value.trim(),pos:$('recPos').value,mob,cr:C.map((c,i)=>cv[i]),ov:v,xv,n:low?$('reason').value.trim():'',x:$('xnote').value.trim(),src:q.get('c')?'QR/LINK':'DIRECT',l:lvl,pn:PREV&&PREV.n?PREV.n:'',ph:DOC?1:0,pd:PREV&&PREV.n?PREV.d:'',a:pads.p2.aspect,s:sig};
+ const btn=document.querySelector('button.send');btn.disabled=true;btn.style.opacity=.7;
+ encPayload(P).then(h=>{
+  const url=location.origin+'/rate/v/#'+h;
+  const head=lvl==='r'?'🔴 تقييم منخفض — يحتاج متابعة':(lvl==='y'?'🟡 تقييم فيه ملاحظة':'🟢 تقييم ممتاز');
+  const msg=`${head}
+🏢 ${cName()} — ${bName()}${cityV()?' ('+cityV()+')':''}
+⭐ التقييم العام: ${v}/5 · ${pick(words[v]).split(' · ')[0]}
+👤 ${$('rec').value.trim()} — ${$('recPos').value.split(' · ')[0]}
+${low&&$('reason').value.trim()?'📝 '+$('reason').value.trim().slice(0,120)+'\n':''}${P.pn?'↩️ كانت له ملاحظة سابقة ('+P.pd+'): '+P.pn.slice(0,80)+'\n':''}
+${P.ph?'📸 صورة المستند الورقي بتوصل في الرسالة اللي بعدها\n':''}📄 التقرير الكامل والتوقيع:
+${url}`;
+  const wa='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(msg);
+  try{localStorage.setItem('ozLast',JSON.stringify({d:P.d,c:P.c,b:P.b,ov:P.ov,n:[P.n,P.x].filter(Boolean).join(' — ').slice(0,160),rec:P.rec,pos:P.pos,mob:P.mob}))}catch(e){}
+  showThanks(P,url);$('resend').onclick=()=>location.href=wa;if($('sendDoc'))$('sendDoc').onclick=async()=>{const ok=await shareDoc(P);if(ok){$('sendDoc').textContent=LANG==='en'?'✅ Photo sent — thank you':'✅ انرسلت الصورة — شكرًا لك';$('sendDoc').disabled=true}};
+  setTimeout(()=>location.href=wa,700);
+  setTimeout(()=>{btn.disabled=false;btn.style.opacity=1},3000)});});
+async function encPayload(P){const raw=new TextEncoder().encode(JSON.stringify(P));let bytes=raw,pre='u';
+ try{if(window.CompressionStream){const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));bytes=new Uint8Array(await new Response(cs).arrayBuffer());pre='z'}}catch(e){bytes=raw;pre='u'}
+ let bin='';bytes.forEach(x=>bin+=String.fromCharCode(x));return pre+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 </script></body></html>
