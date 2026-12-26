@@ -80,6 +80,10 @@ body.EN button.send .en{color:#06142b}
 body.EN .btn .en,body.EN .mcard .en{display:inline}
 body.EN{font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
 
+.wel{background:linear-gradient(160deg,#0b2a52,#06142b);border:1px solid var(--cyan);border-radius:18px;padding:16px;margin:12px 0;line-height:1.8;display:none;text-align:center}
+.wel.on{display:block}.wel h3{margin:4px 0 6px;font-size:19px}.wel p{margin:6px 0;font-size:14px}
+.wel .play{display:inline-flex;align-items:center;gap:8px;background:#7cc243;color:#06142b;border:0;border-radius:30px;padding:11px 20px;font-size:16px;font-weight:700;margin:8px 0;cursor:pointer}
+.wel ol{text-align:start;font-size:13.5px;margin:8px 0;padding-inline-start:22px}.wel .go{background:transparent;border:1px solid #7cc243;color:#fff;border-radius:30px;padding:9px 18px;font-size:14.5px;margin-top:6px;cursor:pointer}
 .hello{background:linear-gradient(135deg,rgba(63,182,232,.16),rgba(124,194,67,.12));border:1px solid var(--cyan);border-radius:16px;padding:14px 16px;margin:12px 0;line-height:1.7;display:none}
 .hello.on{display:block}.hello b{color:#fff}.hello q{color:#ffe08a}
 .thanks{display:none;text-align:center;background:rgba(15,35,64,.85);border:1px solid var(--green);border-radius:20px;padding:26px 20px;margin-top:14px}
@@ -107,7 +111,7 @@ body.EN{font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
 <div class="err bi" id="eSup">اختر المطعم والفرع أولًا · Choose the restaurant and branch first</div>
 </details>
 
-<div class="hello" id="hello"></div>
+<div class="wel" id="wel"></div><audio id="welA" src="/rate/welcome.mp3" preload="none"></audio><div class="hello" id="hello"></div>
 <div class="thanks" id="thanks"></div>
 <form id="f" novalidate>
 <div class="pre" id="pre">✅ بيانات الزيارة معبّاة من المشرف، كمّل التقييم والتوقيع.<span class="en" style="display:block">Visit details were filled by the supervisor — please complete the rating and signature.</span></div>
@@ -219,7 +223,7 @@ function applyLang(){document.body.classList.toggle('EN',LANG==='en');document.d
  const r=starV();$('rtxt').textContent=r?pick(words[r])+' — '+r+'/5':pick('اختر التقييم · Choose a rating');
  document.title=LANG==='en'?'OZONE — Service Rating & Branch Handover':'أوزون — تقييم الخدمة واستلام الفرع';
  if($('errbox').classList.contains('on'))$('f').requestSubmit&&0}
-$('langBtn').onclick=()=>{LANG=LANG==='en'?'ar':'en';localStorage.setItem('ozLang',LANG);applyLang();if(typeof showHello==='function')showHello()};
+$('langBtn').onclick=()=>{LANG=LANG==='en'?'ar':'en';localStorage.setItem('ozLang',LANG);applyLang();if(typeof showHello==='function')showHello();if(typeof showWel==='function'&&$('wel').classList.contains('on'))showWel()};
 if(SEL){const _fb=fillB,_fr=fillBr;window.fillB=()=>{_fb();applyLang()};window.fillBr=()=>{_fr();applyLang()};rs.onchange=fillBr;cs.onchange=fillB}
 wrapAr();applyLang();
 
@@ -247,8 +251,17 @@ function showThanks(P,url){const en=LANG==='en',nm=(P.rec||'').split(' ')[0];con
  +`<a class="btn alt" href="${url}" target="_blank">${en?'📄 A copy of your rating &amp; signature':'📄 نسخة من تقييمك وتوقيعك'}</a><p style="font-size:12px;margin:-4px 0 8px">${en?'Your rating, notes and signature as OZONE received them — save or print it.':'نفس التقييم والملاحظات والتوقيع اللي وصلت لأوزون، تقدر تحفظها أو تطبعها.'}</p>`
  +`<button type="button" class="btn alt" id="resend">${en?'📲 Send the rating to OZONE on WhatsApp':'📲 أرسل التقييم لأوزون على الواتساب'}</button><p style="font-size:12px;margin:-4px 0 8px">${en?'Only if WhatsApp did not open by itself after you pressed Send.':'استخدمه بس لو الواتساب ما انفتح لحاله بعد ما ضغطت «إرسال».'}</p>`
  +`<p style="margin-top:14px;font-size:13px">${en?'OZONE GROUP · Facility Management':'أوزون جروب · إدارة المرافق والصيانة والتشغيل'}</p>`;
- $('f').style.display='none';$('hello').classList.remove('on');document.querySelectorAll('#supbox').forEach(e=>e.style.display='none');t.classList.add('on');scrollTo({top:0,behavior:'smooth'})}
+ $('f').style.display='none';$('hello').classList.remove('on');$('wel').classList.remove('on');$('welA').pause();document.querySelectorAll('#supbox').forEach(e=>e.style.display='none');t.classList.add('on');scrollTo({top:0,behavior:'smooth'})}
 showHello();
+function showWel(){const w=$('wel');if(sessionStorage.getItem('ozSkip')){w.classList.remove('on');return}const en=LANG==='en';
+ w.innerHTML=en?`<div style="font-size:30px">👋</div><h3>Welcome to OZONE's digital service</h3><p>Your opinion matters and we want to be closer to you — so we changed how we communicate and kept pace with progress, because <b>information equals achievement</b>.</p><button type="button" class="play" id="welP">▶️ Listen (24 sec · Arabic)</button><ol><li>Rate the visit with stars and add any note.</li><li>Enter your name and mobile, sign with your finger.</li><li>Take a photo of the completion sheet, then press Send.</li></ol><p>✅ Every visit documented for you and for us · every note followed up until it's solved.</p><button type="button" class="go" id="welGo">Skip &amp; start the rating ⬇️</button>`
+ :`<div style="font-size:30px">👋</div><h3>هلا والله، حياك في خدمة أوزون الرقمية</h3><p>عشان رأيك يهمنا، وعشان نبغى نكون أقرب لك، غيّرنا طريقة التواصل وواكبنا التقدم، لأن <b>المعلومة تساوي إنجاز</b>.</p><button type="button" class="play" id="welP">▶️ اسمع الشرح (24 ثانية)</button><ol><li>قيّم الزيارة بالنجوم، واكتب ملاحظتك لو عندك.</li><li>اكتب اسمك وجوالك، ووقّع بإصبعك.</li><li>صوّر ورقة الإنجاز، واضغط «إرسال».</li></ol><p>✅ كل زيارة موثّقة عندك وعندنا، وأي ملاحظة نتابعها معك لين تنحل.</p><button type="button" class="go" id="welGo">تخطّي وابدأ التقييم ⬇️</button>`;
+ w.classList.add('on');const a=$('welA');
+ $('welP').onclick=()=>{if(a.paused){a.play();$('welP').textContent=en?'⏸ Pause':'⏸ إيقاف مؤقت'}else{a.pause();$('welP').textContent=en?'▶️ Continue':'▶️ كمّل الشرح'}};
+ a.onended=()=>{$('welP').textContent=en?'🔁 Listen again':'🔁 اسمع مرة ثانية'};
+ $('welGo').onclick=()=>{a.pause();sessionStorage.setItem('ozSkip','1');w.classList.remove('on');$('f').scrollIntoView({behavior:'smooth'})}}
+showWel();
+
 
 
 /* supervisor: QR + link */
@@ -295,7 +308,7 @@ ${low&&$('reason').value.trim()?'📝 '+$('reason').value.trim().slice(0,120)+'\
 ${P.ph?'📸 صورة المستند الورقي بتوصل في الرسالة اللي بعدها\n':''}📄 التقرير الكامل والتوقيع:
 ${url}`;
   const wa='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(msg);
-  try{localStorage.setItem('ozLast',JSON.stringify({d:P.d,c:P.c,b:P.b,ov:P.ov,n:[P.n,P.x].filter(Boolean).join(' — ').slice(0,160),rec:P.rec,pos:P.pos,mob:P.mob}))}catch(e){}
+  try{localStorage.setItem('ozSeen','1');localStorage.setItem('ozLast',JSON.stringify({d:P.d,c:P.c,b:P.b,ov:P.ov,n:[P.n,P.x].filter(Boolean).join(' — ').slice(0,160),rec:P.rec,pos:P.pos,mob:P.mob}))}catch(e){}
   showThanks(P,url);$('resend').onclick=()=>location.href=wa;if($('sendDoc'))$('sendDoc').onclick=async()=>{const ok=await shareDoc(P);if(ok){$('sendDoc').textContent=LANG==='en'?'✅ Photo sent — thank you':'✅ انرسلت الصورة — شكرًا لك';$('sendDoc').disabled=true}};
   setTimeout(()=>location.href=wa,700);
   setTimeout(()=>{btn.disabled=false;btn.style.opacity=1},3000)});});
